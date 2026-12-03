@@ -38,11 +38,11 @@ export const Navbar: React.FC = () => {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#E8E2D8] bg-[#FAF8F5]/90 backdrop-blur-md">
       {/* Main Top Bar Contract: Zone 1 (Brand) - Zone 2 (Nav links) - Zone 3 (Primary action + Cart + Sign In) */}
-      <div className="max-w-7xl mx-auto flex h-16 sm:h-[72px] items-center justify-between gap-2 sm:gap-6 px-3 sm:px-6">
+      <div className="max-w-7xl mx-auto flex h-[76px] sm:h-[92px] items-center justify-between gap-1.5 sm:gap-6 px-2.5 sm:px-6">
         {/* Zone 1: Brand Official Logo */}
         <button
           onClick={() => handleNavClick('home')}
-          className="cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F95700] rounded-md p-0.5 shrink-0 flex items-center"
+          className="cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F95700] rounded-md p-0.5 shrink min-w-0 flex items-center"
           aria-label="Push Vantage Ltd Home"
         >
           <Logo size="md" variant="color" />
@@ -75,7 +75,7 @@ export const Navbar: React.FC = () => {
         </nav>
 
         {/* Zone 3: Sign In + Cart Badge + Primary Quote CTA */}
-        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-3 shrink-0">
           {/* Sign In / User Account Tab */}
           {currentUser ? (
             <div className="relative">
@@ -125,7 +125,7 @@ export const Navbar: React.FC = () => {
           ) : (
             <button
               onClick={openAuthModal}
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 rounded-xl transition-colors cursor-pointer border border-neutral-200 whitespace-nowrap"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100 rounded-xl transition-colors cursor-pointer border border-neutral-200 whitespace-nowrap"
             >
               <User className="w-3.5 h-3.5 text-[#F95700]" />
               <span>Sign In</span>
@@ -169,7 +169,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-0 top-16 sm:top-[72px] bg-[#FAF8F5] border-b border-[#E8E2D8] shadow-xl max-h-[calc(100vh-4rem)] overflow-y-auto z-50">
+        <div className="md:hidden fixed inset-x-0 top-[76px] sm:top-[92px] bg-[#FAF8F5] border-b border-[#E8E2D8] shadow-xl max-h-[calc(100vh-4.75rem)] overflow-y-auto z-50">
           <div className="px-4 py-6 space-y-4">
             <div className="flex flex-col space-y-1">
               {NAV_LINKS.map((link) => {

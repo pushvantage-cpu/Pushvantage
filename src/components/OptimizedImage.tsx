@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface OptimizedImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   src: string;
@@ -16,8 +16,20 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   priority = false,
   ...props
 }) => {
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
+
+  // If cached or decoded before hydration, mark loaded immediately so image is always visible
+  useEffect(() => {
+    setHasError(false);
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setIsLoaded(true);
+    } else {
+      setIsLoaded(false);
+    }
+  }, [src]);
 
   // If local jpg/png image, generate WebP path for modern browsers
   const webpSrc =
@@ -47,6 +59,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
         <picture className="w-full h-full flex items-center justify-center">
           {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
           <img
+            ref={imgRef}
             src={src}
             alt={alt}
             loading={priority ? 'eager' : 'lazy'}
@@ -54,9 +67,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
             fetchPriority={priority ? 'high' : 'auto'}
             onLoad={() => setIsLoaded(true)}
             onError={() => setHasError(true)}
-            className={`${className} transition-opacity duration-200 ${
-              isLoaded ? 'opacity-100' : 'opacity-0'
-            }`}
+            className={`${className} relative z-[1] opacity-100`}
             {...props}
           />
         </picture>

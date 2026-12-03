@@ -11,38 +11,38 @@ export const HomePage: React.FC = () => {
   const featured = PRODUCTS_CATALOGUE.slice(0, 6);
 
   return (
-    <div className="pb-24 pt-4 space-y-16">
+    <div className="pb-20 pt-2 sm:pt-4 space-y-12 sm:space-y-16">
       {/* 1. HERO SECTION — Warm, human, soft writings, clean aesthetic */}
-      <section className="relative overflow-hidden pt-8 pb-12 sm:pt-14 sm:pb-20">
+      <section className="relative overflow-hidden pt-4 pb-8 sm:pt-14 sm:pb-20">
         {/* Soft atmospheric gradient glow */}
         <div className="pointer-events-none absolute -left-20 top-10 w-96 h-96 rounded-full bg-orange-100/60 blur-3xl opacity-60" />
         <div className="pointer-events-none absolute -right-20 top-32 w-96 h-96 rounded-full bg-sky-100/50 blur-3xl opacity-50" />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
             {/* Left Column: Soft Editorial Copy (7 cols) */}
-            <div className="lg:col-span-7 space-y-5 text-center lg:text-left flex flex-col items-center lg:items-start">
-              <div className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white/70 px-3.5 py-1 text-xs font-semibold text-neutral-800 shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-[#F95700]" />
+            <div className="lg:col-span-7 min-w-0 space-y-4 sm:space-y-5 text-center lg:text-left flex flex-col items-center lg:items-start">
+              <div className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white/70 px-3 py-1 text-[11px] sm:text-xs font-semibold text-neutral-800 shadow-2xs max-w-full">
+                <span className="w-2 h-2 rounded-full bg-[#F95700] shrink-0" />
                 <span>We Print. We Brand. We Make You Stand Out.</span>
               </div>
 
-              <h1 className="font-editorial text-4xl sm:text-6xl lg:text-7xl font-extrabold text-[#111827] tracking-tight leading-[1.08]">
+              <h1 className="font-editorial text-[32px] sm:text-6xl lg:text-7xl font-extrabold text-[#111827] tracking-tight leading-[1.08]">
                 You think it,{' '}
                 <em className="font-serif italic text-[#F95700] sm:whitespace-nowrap font-bold">
                   we sew & brand it.
                 </em>
               </h1>
 
-              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal max-w-xl mx-auto lg:mx-0">
+              <p className="text-sm sm:text-lg text-neutral-600 leading-relaxed font-normal max-w-xl mx-auto lg:mx-0">
                 Design custom reflective cargo overalls, company polos, heavyweight hoodies, PPE gear, and gifts in your browser — see your logo on a live mockup, and get it delivered across Kenya.
               </p>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 w-full">
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1 sm:pt-2 w-full">
                 <button
                   onClick={() => navigateTo('studio')}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#F95700] hover:bg-[#E04D00] rounded-xl shadow-md transition-all cursor-pointer hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-bold text-white bg-[#F95700] hover:bg-[#E04D00] rounded-xl shadow-md transition-all cursor-pointer hover:-translate-y-0.5"
                 >
                   <Palette className="w-4 h-4" />
                   <span>Start Designing in Studio</span>
@@ -51,21 +51,21 @@ export const HomePage: React.FC = () => {
 
                 <button
                   onClick={() => navigateTo('shop')}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-neutral-800 bg-white hover:bg-neutral-50 border border-[#E8E2D8] rounded-xl shadow-2xs transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 sm:py-3.5 text-xs sm:text-sm font-semibold text-neutral-800 bg-white hover:bg-neutral-50 border border-[#E8E2D8] rounded-xl shadow-2xs transition-colors cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4 text-neutral-600" />
                   <span>Browse Shop</span>
                 </button>
               </div>
 
-              <p className="text-xs text-neutral-500 pt-1">
+              <p className="text-[11px] sm:text-xs text-neutral-500 pt-0.5 sm:pt-1">
                 Reflective overalls · Custom staff uniforms · Corporate gifts · Delivered prompt in Kenya
               </p>
             </div>
 
             {/* Right Column: Clean Floating Mockups (5 cols) */}
-            <div className="lg:col-span-5 relative w-full flex justify-center">
-              <div className="relative mx-auto aspect-square w-full max-w-[320px] sm:max-w-md">
+            <div className="lg:col-span-5 min-w-0 relative w-full flex justify-center">
+              <div className="relative mx-auto aspect-square w-full max-w-[260px] sm:max-w-md">
                 {/* Overall card */}
                 <div
                   onClick={() => openStudioWithProduct('reflective-cargo-overall')}
@@ -261,7 +261,7 @@ export const HomePage: React.FC = () => {
               We work with corporate brands, schools, construction contractors, and creative teams across Nairobi and nationwide.
             </p>
           </div>
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 shrink-0">
+          <div className="w-full md:w-auto flex flex-wrap items-center justify-center md:justify-end gap-3 shrink-0">
             <a
               href={COMPANY_INFO.whatsappUrl}
               target="_blank"
