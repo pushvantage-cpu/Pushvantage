@@ -6,6 +6,7 @@ interface OptimizedImageProps extends React.ImgHTMLAttributes<HTMLImageElement> 
   className?: string;
   containerClassName?: string;
   priority?: boolean;
+  eager?: boolean;
 }
 
 export const OptimizedImage: React.FC<OptimizedImageProps> = ({
@@ -14,15 +15,30 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
   className = '',
   containerClassName = '',
   priority = false,
+  eager = false,
   ...props
 }) => {
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [webpFailed, setWebpFailed] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
   const [hasError, setHasError] = useState(false);
 
-  // If cached or decoded before hydration, mark loaded immediately so image is always visible
+  const webpCandidate =
+    src &&
+    (src.startsWith('/images/') || src.startsWith('/assets/aistudio/')) &&
+    /\.(jpg|jpeg|png)$/i.test(src)
+      ? src.replace(/\.(jpg|jpeg|png)$/i, '.webp')
+      : null;
+
+  const activeWebpSrc = !webpFailed ? webpCandidate : null;
+  const activeImgSrc = retryCount > 0 ? `${src}${src.includes('?') ? '&' : '?'}v=${retryCount}` : src;
+
   useEffect(() => {
     setHasError(false);
+    setWebpFailed(false);
+    setRetryCount(0);
+
     const img = imgRef.current;
     if (img && img.complete && img.naturalWidth > 0) {
       setIsLoaded(true);
@@ -31,13 +47,21 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
     }
   }, [src]);
 
-  // Serve lightweight .webp sibling for verified /images/ and /assets/aistudio/ assets
-  const webpSrc =
-    src &&
-    (src.startsWith('/images/') || src.startsWith('/assets/aistudio/')) &&
-    /\.(jpg|jpeg|png)$/i.test(src)
-      ? src.replace(/\.(jpg|jpeg|png)$/i, '.webp')
-      : null;
+  const handleImageError = () => {
+    // Step 1: If WebP source failed, transparently fall back to original JPG/PNG
+    if (!webpFailed && webpCandidate) {
+      setWebpFailed(true);
+      return;
+    }
+    // Step 2: Try one cache-busted reload of the original image before giving up
+    if (retryCount < 1) {
+      setRetryCount((c) => c + 1);
+      return;
+    }
+    setHasError(true);
+  };
+
+  const shouldLoadEager = priority || eager;
 
   return (
     <div
@@ -59,17 +83,17 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
         </div>
       ) : (
         <picture className="block w-full h-full">
-          {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
+          {activeWebpSrc && <source srcSet={activeWebpSrc} type="image/webp" />}
           <img
             ref={imgRef}
-            src={src}
+            src={activeImgSrc}
             alt={alt}
             referrerPolicy="no-referrer"
-            loading={priority ? 'eager' : 'lazy'}
-            decoding={priority ? 'sync' : 'async'}
+            loading={shouldLoadEager ? 'eager' : 'lazy'}
+            decoding="async"
             fetchPriority={priority ? 'high' : 'auto'}
             onLoad={() => setIsLoaded(true)}
-            onError={() => setHasError(true)}
+            onError={handleImageError}
             className={`${className} relative z-[1] block w-full h-full opacity-100`}
             {...props}
           />

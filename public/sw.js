@@ -1,5 +1,5 @@
 // Push Vantage High-Speed Edge Image & Font Cache Service Worker
-const CACHE_NAME = 'pv-cache-v5';
+const CACHE_NAME = 'pv-cache-v6';
 const STATIC_ASSETS = [
   '/images/hero_workwear_production_1792390994823.webp',
   '/images/product_reflective_overalls_1792390996791.webp',
@@ -32,10 +32,11 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // Let HTML navigations and SEO endpoints go straight to network so updates always appear immediately
+  // Let HTML navigations, retry queries, and SEO endpoints go straight to network
   if (
     request.method !== 'GET' ||
     request.mode === 'navigate' ||
+    url.searchParams.has('v') ||
     url.pathname === '/' ||
     url.pathname === '/index.html' ||
     url.pathname === '/robots.txt' ||
@@ -45,7 +46,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for images, uploaded brand assets, and CDN fonts
+  // Cache-first with safe error handling for verified images, brand assets, and CDN fonts
   if (
     url.pathname.startsWith('/images/') ||
     url.pathname.startsWith('/assets/aistudio/') ||
@@ -56,17 +57,15 @@ self.addEventListener('fetch', (event) => {
       caches.match(request).then((cachedResponse) => {
         if (cachedResponse) return cachedResponse;
 
-        return fetch(request)
-          .then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200) {
-              const responseToCache = networkResponse.clone();
-              caches.open(CACHE_NAME).then((cache) => {
-                cache.put(request, responseToCache);
-              });
-            }
-            return networkResponse;
-          })
-          .catch(() => cachedResponse);
+        return fetch(request).then((networkResponse) => {
+          if (networkResponse && networkResponse.ok) {
+            const responseToCache = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(request, responseToCache).catch(() => {});
+            });
+          }
+          return networkResponse;
+        });
       })
     );
   }

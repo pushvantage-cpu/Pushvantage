@@ -82,30 +82,35 @@ export const GalleryPage: React.FC = () => {
                 className="bg-white rounded-2xl border border-[#E8E2D8] overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
               >
                 {/* Explicit 4:3 Photo Frame for guaranteed phone & desktop sizing */}
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(project)}
-                  aria-label={`Inspect ${project.title}`}
-                  className={`block w-full aspect-[4/3] overflow-hidden relative cursor-pointer focus:outline-none ${
+                <div
+                  className={`relative w-full aspect-[4/3] overflow-hidden ${
                     isContain ? 'bg-white p-2.5 sm:p-3' : 'bg-neutral-100'
                   }`}
                 >
                   <OptimizedImage
                     src={project.image}
                     alt={project.title}
-                    priority={index < 6}
+                    priority={index < 9}
+                    eager={true}
                     className={`w-full h-full ${
                       isContain ? 'object-contain object-center' : 'object-cover object-center'
                     } group-hover:scale-105 transition-transform duration-300`}
-                    containerClassName="w-full h-full aspect-[4/3]"
+                    containerClassName="w-full h-full"
                   />
-                  <div className="hidden sm:flex absolute inset-0 bg-neutral-900/20 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center z-10">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-900/85 text-white text-xs font-medium rounded-lg backdrop-blur-xs">
-                      <ZoomIn className="w-3.5 h-3.5" />
-                      <span>View Photo</span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    aria-label={`Inspect ${project.title}`}
+                    className="absolute inset-0 z-10 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F95700]"
+                  >
+                    <span className="hidden sm:flex w-full h-full bg-neutral-900/20 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-900/85 text-white text-xs font-medium rounded-lg backdrop-blur-xs">
+                        <ZoomIn className="w-3.5 h-3.5" />
+                        <span>View Photo</span>
+                      </span>
                     </span>
-                  </div>
-                </button>
+                  </button>
+                </div>
 
                 {/* Minimal Card Footer */}
                 <div className="px-3.5 py-2.5 sm:px-4 sm:py-3 border-t border-[#E8E2D8]/80 flex items-center justify-between gap-2.5 bg-white">
