@@ -124,9 +124,12 @@ export const Footer: React.FC = () => {
               {COMPANY_INFO.phoneDisplay}
             </a>
           </p>
-          <p className="text-white/85">
-            <a href={`mailto:${COMPANY_INFO.email}`} className="hover:underline">
+          <p className="text-white/85 space-y-1">
+            <a href={`mailto:${COMPANY_INFO.email}`} className="hover:underline block">
               {COMPANY_INFO.email}
+            </a>
+            <a href={`mailto:${COMPANY_INFO.secondaryEmail}`} className="hover:underline block">
+              {COMPANY_INFO.secondaryEmail}
             </a>
           </p>
           <p className="text-white/75 text-xs leading-relaxed">

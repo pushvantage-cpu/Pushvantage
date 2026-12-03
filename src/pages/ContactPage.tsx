@@ -165,12 +165,18 @@ export const ContactPage: React.FC = () => {
                   >
                     {COMPANY_INFO.email}
                   </a>
+                  <a
+                    href={`mailto:${COMPANY_INFO.secondaryEmail}`}
+                    className="text-sm font-bold text-neutral-900 hover:text-[#F95700] transition-colors break-all block"
+                  >
+                    {COMPANY_INFO.secondaryEmail}
+                  </a>
                   <p className="text-[11px] text-neutral-600 leading-normal">
                     Direct workshop inbox for quotation requests, PO documents, and high-res vector logos.
                   </p>
                   <div className="pt-1 flex items-center gap-2">
                     <a
-                      href={`mailto:${COMPANY_INFO.email}?subject=Quotation%20Request%20-%20Push%20Vantage%20Ltd`}
+                      href={`mailto:${COMPANY_INFO.email},${COMPANY_INFO.secondaryEmail}?subject=Quotation%20Request%20-%20Push%20Vantage%20Ltd`}
                       className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-bold text-white bg-[#F95700] hover:bg-[#E04D00] rounded-lg transition-colors"
                     >
                       <Mail className="w-3 h-3" />
@@ -449,7 +455,7 @@ export const ContactPage: React.FC = () => {
 
                   {/* Backend Integration Note */}
                   <div className="pt-4 border-t border-neutral-100 text-[11px] text-neutral-400 leading-normal">
-                    <span className="font-semibold text-neutral-600">Note:</span> Form submissions are processed locally with immediate confirmation and direct WhatsApp transfer option. Direct email delivery is targeted to <code className="text-neutral-700 bg-neutral-100 px-1 py-0.5 rounded font-mono">{COMPANY_INFO.email}</code>.
+                    <span className="font-semibold text-neutral-600">Note:</span> Form submissions are processed locally with immediate confirmation and direct WhatsApp transfer option. Direct email delivery is targeted to <code className="text-neutral-700 bg-neutral-100 px-1 py-0.5 rounded font-mono">{COMPANY_INFO.email}</code> and <code className="text-neutral-700 bg-neutral-100 px-1 py-0.5 rounded font-mono">{COMPANY_INFO.secondaryEmail}</code>.
                   </div>
                 </form>
               )}

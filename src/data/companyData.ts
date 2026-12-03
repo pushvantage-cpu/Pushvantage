@@ -29,6 +29,7 @@ export const COMPANY_INFO = {
   facebookUrl: 'https://www.facebook.com/profile.php?id=61595441510364',
   instagramUrl: 'https://www.instagram.com/pushvantage/',
   email: 'info@pushvantage.co.ke',
+  secondaryEmail: 'pushvantageltd@gmail.com',
   workingHours: 'Monday – Saturday: 8:00 AM – 6:00 PM EAT',
   deliveryCoverage: 'Prompt collection at Push Group Building, Thome (Northern Bypass) and courier dispatch across Nairobi & throughout Kenya',
 };
