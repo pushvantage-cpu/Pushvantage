@@ -416,8 +416,8 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
             ? `/shop?category=${encodeURIComponent(activeCategory.id)}`
             : `/${currentPage}`;
     const canonicalUrl = `${origin}${canonicalPath}`;
-    const ogImageUrl = `${origin}/images/og-logo.jpg`;
-    const productImagePath = activeProduct?.image || '/images/og-logo.jpg';
+    const ogImageUrl = `${origin}/images/push-vantage-logo-card.jpg`;
+    const productImagePath = activeProduct?.image || '/images/push-vantage-logo-card.jpg';
     const productImageUrl = productImagePath.startsWith('http') ? productImagePath : `${origin}${productImagePath}`;
 
     document.title = title;
@@ -445,6 +445,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:url', canonicalUrl);
     upsertMeta('property', 'og:image', ogImageUrl);
+    upsertMeta('property', 'og:image:secure_url', ogImageUrl);
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
     upsertMeta('name', 'twitter:image', ogImageUrl);
