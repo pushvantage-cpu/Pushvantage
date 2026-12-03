@@ -74,8 +74,8 @@ export const ContactPage: React.FC = () => {
 
       {/* Header Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="bg-neutral-900 text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden border border-neutral-800">
-          <div className="max-w-3xl space-y-4 relative z-10">
+        <div className="bg-neutral-900 text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden border border-neutral-800 text-center sm:text-left">
+          <div className="max-w-3xl mx-auto sm:mx-0 space-y-4 relative z-10">
             <div className="text-xs font-mono uppercase tracking-widest text-[#F95700] font-semibold">
               Get in Touch · Push Vantage Ltd
             </div>
@@ -199,11 +199,14 @@ export const ContactPage: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-xs text-neutral-500 font-medium">Location & Dispatch</div>
-                  <div className="text-sm font-bold text-neutral-900">
-                    {COMPANY_INFO.location}
+                  <div className="text-sm font-bold text-neutral-900 leading-snug">
+                    {COMPANY_INFO.addressLine1}
                   </div>
-                  <p className="text-[11px] text-neutral-500 mt-0.5 leading-relaxed">
-                    Centrally located in Nairobi for convenient local order collection and reliable parcel courier delivery across all 47 counties of Kenya.
+                  <div className="text-xs font-semibold text-neutral-700">
+                    {COMPANY_INFO.addressLine2}
+                  </div>
+                  <p className="text-[11px] text-neutral-500 mt-1 leading-relaxed">
+                    Visit our workshop at Push Group Building, Thome along Northern Bypass for convenient local order collection, fabric sampling, and reliable parcel courier delivery across all 47 counties of Kenya.
                   </p>
                 </div>
               </div>
@@ -467,7 +470,7 @@ export const ContactPage: React.FC = () => {
                 Same-Day Workshop Collection & Local Courier
               </h4>
               <p className="text-xs text-neutral-400 mt-1 leading-relaxed">
-                Orders ready for convenient collection in Nairobi or direct dispatch to your office or construction site via localized rider or van courier.
+                Orders ready for convenient collection at Push Group Building, Thome (Northern Bypass), Nairobi or direct dispatch to your office or construction site via localized rider or van courier.
               </p>
             </div>
 

@@ -1,0 +1,17 @@
+{
+  "name": "Push Vantage Ltd",
+  "short_name": "Push Vantage",
+  "description": "Custom apparel manufacturing, reflective overalls, industrial PPE, corporate uniforms, and screen printing in Nairobi, Kenya.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#201934",
+  "icons": [
+    {
+      "src": "/assets/aistudio/9a8b044f52baea8ef8e03f0e729769ad_tplv-tiktokx-cropcenter_1080_1080-Photoroom_3ab02e78.png",
+      "sizes": "1080x1080",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

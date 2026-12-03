@@ -1,0 +1,13 @@
+# Robots configuration for Push Vantage Ltd
+User-agent: *
+Allow: /
+Disallow: /cart
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: /assets/
+
+Sitemap: https://pushvantage.co.ke/sitemap.xml

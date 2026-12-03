@@ -159,7 +159,7 @@ export const TrackOrderPage: React.FC = () => {
     setIsEditingNote(false);
   };
 
-  const isAdmin = currentUser?.isAdmin || currentUser?.email === 'pushvantage@gmail.com';
+  const isAdmin = currentUser?.isAdmin || ['info@pushvantage.co.ke', 'pushvantage@gmail.com'].includes(currentUser?.email.toLowerCase() || '');
 
   const filteredOrders = orders.filter((o) => {
     if (filterStatus === 'all') return true;
@@ -174,16 +174,16 @@ export const TrackOrderPage: React.FC = () => {
 
       {/* Hero Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="bg-[#111827] text-white rounded-3xl p-8 sm:p-12 border border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+        <div className="bg-[#111827] text-white rounded-3xl p-8 sm:p-12 border border-neutral-800 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden text-center md:text-left">
           <div className="space-y-3 z-10 max-w-2xl">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
               <span className="text-xs font-mono uppercase tracking-widest text-[#F95700] font-bold">
                 Push Vantage Order Tracking
               </span>
               {isAdmin && (
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F95700] text-white flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3" />
-                  Admin Mode (pushvantage@gmail.com)
+                  Admin Mode ({currentUser?.email || 'info@pushvantage.co.ke'})
                 </span>
               )}
             </div>
@@ -282,7 +282,7 @@ export const TrackOrderPage: React.FC = () => {
                     Workshop Production Queue (Admin Management)
                   </h3>
                   <p className="text-xs text-neutral-600">
-                    Logged in as official workshop administrator: <span className="font-semibold text-neutral-900">pushvantage@gmail.com</span>
+                    Logged in as official workshop administrator: <span className="font-semibold text-neutral-900">{currentUser?.email || 'info@pushvantage.co.ke'}</span>
                   </p>
                 </div>
               </div>
@@ -533,7 +533,7 @@ export const TrackOrderPage: React.FC = () => {
                       Supervisor Controls (Advance Order Status):
                     </span>
                     <span className="text-[11px] text-[#F95700] font-mono font-medium">
-                      Admin: pushvantage@gmail.com
+                      Admin: {currentUser?.email || 'info@pushvantage.co.ke'}
                     </span>
                   </div>
 

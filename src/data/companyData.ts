@@ -5,16 +5,20 @@ export const COMPANY_INFO = {
   legalName: 'Push Vantage Ltd',
   tagline: 'Sew It. Brand It. Print It.',
   category: 'Printing, apparel manufacturing, PPE, corporate gifts, and branding',
-  location: 'Nairobi, Kenya',
+  location: 'Push Group Building, Thome, Northern Bypass, Nairobi, Kenya',
+  addressLine1: 'Push Group Building, Thome',
+  addressLine2: 'Northern Bypass, Nairobi, Kenya',
   phoneDisplay: '0725 356 926',
   phoneRaw: '0725356926',
   phoneInternational: '+254725356926',
   whatsappUrl: 'https://wa.me/254725356926',
   tiktokUsername: '@pushvantage',
   tiktokUrl: 'https://www.tiktok.com/@pushvantage',
-  email: 'pushvantage@gmail.com',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61595441510364',
+  instagramUrl: 'https://www.instagram.com/pushvantage/',
+  email: 'info@pushvantage.co.ke',
   workingHours: 'Monday – Saturday: 8:00 AM – 6:00 PM EAT',
-  deliveryCoverage: 'Prompt delivery across Nairobi and courier dispatch throughout Kenya',
+  deliveryCoverage: 'Prompt collection at Push Group Building, Thome (Northern Bypass) and courier dispatch across Nairobi & throughout Kenya',
 };
 
 export const createWhatsAppEnquiryUrl = (topic: string, details?: string) => {
@@ -476,13 +480,13 @@ export const HOW_IT_WORKS_STEPS = [
   {
     step: '05',
     title: 'Precision Stitching, Printing & Quality Control',
-    desc: 'Our Nairobi workshop handles precision cutting, tailoring, screen printing, and embroidery with strict quality inspection checkpoints.',
+    desc: 'Our workshop at Push Group Building, Thome (Northern Bypass, Nairobi) handles precision cutting, tailoring, screen printing, and embroidery with strict quality inspection checkpoints.',
     actionText: 'Workshop Production',
   },
   {
     step: '06',
     title: 'Delivery in Nairobi or Kenya-Wide Dispatch',
-    desc: 'Collect directly in Nairobi or receive prompt parcel courier dispatch to your doorstep anywhere across Kenya.',
+    desc: 'Collect directly at Push Group Building, Thome along Northern Bypass, Nairobi or receive prompt parcel courier dispatch to your doorstep anywhere across Kenya.',
     actionText: 'Nationwide Dispatch',
   },
 ];
@@ -520,7 +524,7 @@ export const FAQS_DATA: FaqItem[] = [
   },
   {
     question: 'Do you deliver outside Nairobi to other towns in Kenya?',
-    answer: 'Yes! While based in Nairobi, Push Vantage Ltd coordinates secure courier dispatch and parcel delivery to all major Kenyan towns and regional centers including Mombasa, Kisumu, Nakuru, Eldoret, Thika, and beyond.',
+    answer: 'Yes! While our workshop is located at Push Group Building, Thome along Northern Bypass in Nairobi, Push Vantage Ltd coordinates secure courier dispatch and parcel delivery to all major Kenyan towns and regional centers including Mombasa, Kisumu, Nakuru, Eldoret, Thika, and beyond.',
     category: 'delivery',
   },
 ];

@@ -8,6 +8,7 @@ import {
   QuotationRecord,
   RegisteredAccount,
 } from '../types';
+import { PRODUCTS_CATALOGUE, COMPANY_INFO } from '../data/companyData';
 
 interface RouterContextType {
   currentPage: PageRoute;
@@ -298,18 +299,33 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
 
   const pageTitles: Record<PageRoute, string> = {
-    home: 'Push Vantage Ltd — Sew It. Brand It. Print It. | Nairobi, Kenya',
-    shop: 'Shop Online | Apparel, Reflective Overalls & PPE | Push Vantage Ltd',
-    'product-details': 'Product Details | Push Vantage Ltd Online Shop',
-    studio: 'Interactive Design Studio | Customize Workwear & Apparel | Push Vantage Ltd',
-    about: 'About Us | Push Vantage Ltd — Custom Apparel, PPE & Branding Nairobi',
-    services: 'Our Services | Custom Printing, Apparel & PPE | Push Vantage Ltd',
-    gallery: 'Our Work & Gallery | Production Showcase | Push Vantage Ltd',
-    'how-it-works': 'How It Works | Order & Production Process | Push Vantage Ltd',
-    faqs: 'Frequently Asked Questions | Push Vantage Ltd',
-    contact: 'Contact Us | pushvantage@gmail.com | 0725 356 926 | Nairobi',
-    cart: 'Your Cart & Quotation | Push Vantage Ltd Online Shop',
-    track: 'Track Your Order | Live Production Status | Push Vantage Ltd',
+    home: 'Push Vantage Ltd — Apparel, PPE & Branding | Nairobi',
+    shop: 'Shop Workwear, Reflective Overalls & PPE | Push Vantage Ltd',
+    'product-details': 'Custom Product Details | Push Vantage Ltd Nairobi',
+    studio: 'Custom Apparel Design Studio | Push Vantage Ltd Nairobi',
+    about: 'About Push Vantage Ltd | Apparel & PPE Studio Nairobi',
+    services: 'Printing, Embroidery & PPE Services | Push Vantage Ltd',
+    gallery: 'Workwear & Branding Portfolio Gallery | Push Vantage Ltd',
+    'how-it-works': 'How Ordering & Production Works | Push Vantage Ltd',
+    faqs: 'Apparel, PPE & Printing FAQs | Push Vantage Ltd',
+    contact: 'Contact Push Vantage Ltd | 0725 356 926 | Nairobi',
+    cart: 'Your Quote Cart | Push Vantage Ltd Online Shop',
+    track: 'Track Your Production Order | Push Vantage Ltd Nairobi',
+  };
+
+  const pageDescriptions: Record<PageRoute, string> = {
+    home: 'Custom apparel, reflective overalls, industrial PPE, corporate uniforms & printing in Nairobi, Kenya. Get a fast workshop quote from Push Vantage Ltd.',
+    shop: 'Order custom reflective cargo overalls, hoodies, polo shirts, PPE helmets, and branded corporate merchandise in Nairobi, Kenya from Push Vantage Ltd.',
+    'product-details': 'Explore fabric specs, sizing, branding options, and bulk quotation pricing from Push Vantage Ltd in Thome, Northern Bypass, Nairobi.',
+    studio: 'Preview your company logo on reflective overalls, hoodies, polo shirts, and uniforms with the Push Vantage Ltd interactive Nairobi Design Studio.',
+    about: 'Learn about Push Vantage Ltd at Push Group Building, Thome, Northern Bypass, Nairobi — trusted specialists in industrial workwear, PPE, and corporate branding.',
+    services: 'Commercial screen printing, computerized embroidery, DTF heat transfer, PPE supply, and bespoke uniform tailoring by Push Vantage Ltd in Nairobi.',
+    gallery: 'View finished reflective boiler suits, branded corporate hoodies, safety wear, and gift hampers delivered across Nairobi and Kenya.',
+    'how-it-works': 'Follow our 4-step garment production workflow from artwork proof and fabric cutting to branding, quality inspection, and Kenya-wide delivery.',
+    faqs: 'Answers on minimum order quantities, embroidery, screen printing durability, reflective safety compliance, turnaround times, and delivery across Kenya.',
+    contact: 'Visit Push Group Building, Thome, Northern Bypass, Nairobi, email info@pushvantage.co.ke, or WhatsApp 0725 356 926 for fast custom quotes.',
+    cart: 'Review your selected apparel, PPE, and custom branding items and submit a formal quotation request to Push Vantage Ltd.',
+    track: 'Track your Push Vantage Ltd tailoring, printing, embroidery, and dispatch progress live using your order ID or phone number.',
   };
 
   const getPageFromUrl = (): { page: PageRoute; params: Record<string, string> } => {
@@ -366,6 +382,104 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     };
   }, []);
 
+  // Synchronize page title, meta tags, canonical URL, and Product JSON-LD with active route
+  useEffect(() => {
+    const activeProduct =
+      currentPage === 'product-details'
+        ? PRODUCTS_CATALOGUE.find((p) => p.id === (routeParams.product || selectedProductId))
+        : undefined;
+
+    const title = activeProduct
+      ? `${activeProduct.name} | Push Vantage Ltd Nairobi`
+      : pageTitles[currentPage] || pageTitles.home;
+
+    const description = activeProduct
+      ? `${activeProduct.description.slice(0, 148).trim()}...`
+      : pageDescriptions[currentPage] || pageDescriptions.home;
+
+    const origin = window.location.origin;
+    const canonicalPath =
+      currentPage === 'home'
+        ? '/'
+        : currentPage === 'product-details' && activeProduct
+          ? `/product-details?product=${encodeURIComponent(activeProduct.id)}`
+          : `/${currentPage}`;
+    const canonicalUrl = `${origin}${canonicalPath}`;
+    const ogImagePath = activeProduct?.image || '/images/hero_workwear_production_1792390994823.jpg';
+    const ogImageUrl = ogImagePath.startsWith('http') ? ogImagePath : `${origin}${ogImagePath}`;
+
+    document.title = title;
+
+    const upsertMeta = (attr: 'name' | 'property', key: string, content: string) => {
+      let el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    upsertMeta('name', 'title', title);
+    upsertMeta('name', 'description', description);
+    upsertMeta(
+      'name',
+      'robots',
+      currentPage === 'cart'
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
+    upsertMeta('property', 'og:title', title);
+    upsertMeta('property', 'og:description', description);
+    upsertMeta('property', 'og:url', canonicalUrl);
+    upsertMeta('property', 'og:image', ogImageUrl);
+    upsertMeta('name', 'twitter:title', title);
+    upsertMeta('name', 'twitter:description', description);
+    upsertMeta('name', 'twitter:image', ogImageUrl);
+
+    let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', canonicalUrl);
+
+    const existingProductLd = document.getElementById('pv-dynamic-jsonld');
+    if (activeProduct) {
+      const ldScript = existingProductLd || document.createElement('script');
+      ldScript.id = 'pv-dynamic-jsonld';
+      ldScript.setAttribute('type', 'application/ld+json');
+      ldScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: activeProduct.name,
+        description: activeProduct.description,
+        image: ogImageUrl,
+        category: activeProduct.categoryLabel,
+        brand: {
+          '@type': 'Brand',
+          name: COMPANY_INFO.name,
+        },
+        offers: {
+          '@type': 'Offer',
+          availability: 'https://schema.org/InStock',
+          priceCurrency: 'KES',
+          url: canonicalUrl,
+          seller: {
+            '@type': 'Organization',
+            name: COMPANY_INFO.name,
+          },
+        },
+      });
+      if (!existingProductLd) {
+        document.head.appendChild(ldScript);
+      }
+    } else if (existingProductLd) {
+      existingProductLd.remove();
+    }
+  }, [currentPage, routeParams, selectedProductId]);
+
   const navigateTo = (page: PageRoute, params?: Record<string, string>) => {
     setCurrentPage(page);
     document.title = pageTitles[page] || pageTitles.home;
@@ -420,11 +534,11 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   ): { success: boolean; message: string; isAdmin: boolean } => {
     const cleanEmail = email.trim().toLowerCase();
 
-    // Admin authentication check
-    if (cleanEmail === 'pushvantage@gmail.com') {
+    // Admin authentication check (supports official email and legacy admin email)
+    if (cleanEmail === 'info@pushvantage.co.ke' || cleanEmail === 'pushvantage@gmail.com') {
       if (password === 'Recommendations@2026') {
         const adminUser: AppUser = {
-          email: 'pushvantage@gmail.com',
+          email: cleanEmail,
           name: 'Push Vantage Administrator',
           isAdmin: true,
         };
@@ -438,7 +552,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       } else {
         return {
           success: false,
-          message: 'Incorrect password for pushvantage@gmail.com. Please enter the valid admin supervisor credentials.',
+          message: `Incorrect password for ${cleanEmail}. Please enter the valid admin supervisor credentials.`,
           isAdmin: true,
         };
       }
@@ -486,7 +600,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     company?: string;
   }): { success: boolean; message: string } => {
     const cleanEmail = data.email.trim().toLowerCase();
-    if (cleanEmail === 'pushvantage@gmail.com') {
+    if (cleanEmail === 'info@pushvantage.co.ke' || cleanEmail === 'pushvantage@gmail.com') {
       return {
         success: false,
         message: 'This email is reserved for Push Vantage administrative operations.',
@@ -547,7 +661,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const login = (email: string, name?: string, phone?: string, company?: string) => {
     const cleanEmail = email.trim().toLowerCase();
-    const isAdmin = cleanEmail === 'pushvantage@gmail.com';
+    const isAdmin = cleanEmail === 'info@pushvantage.co.ke' || cleanEmail === 'pushvantage@gmail.com';
     const user: AppUser = {
       email: cleanEmail,
       name: name?.trim() || (isAdmin ? 'Push Vantage Admin' : cleanEmail.split('@')[0]),

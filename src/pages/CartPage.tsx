@@ -71,7 +71,7 @@ export const CartPage: React.FC = () => {
 
       {/* Header Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="bg-neutral-900 text-white rounded-3xl p-8 sm:p-12 border border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-neutral-900 text-white rounded-3xl p-8 sm:p-12 border border-neutral-800 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div className="space-y-2">
             <div className="text-xs font-mono uppercase tracking-widest text-[#F95700] font-bold">
               Push Vantage Quotation & Order Cart
@@ -79,13 +79,13 @@ export const CartPage: React.FC = () => {
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               Review Selected Items & Customizations
             </h1>
-            <p className="text-xs sm:text-sm text-neutral-300 max-w-xl">
+            <p className="text-xs sm:text-sm text-neutral-300 max-w-xl mx-auto md:mx-0">
               Check your garment specs, artwork positions, and quantities. Request an official itemized quotation with zero obligation.
             </p>
           </div>
           <button
             onClick={() => navigateTo('shop')}
-            className="px-4 py-2.5 text-xs font-bold text-white bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded-lg transition-colors cursor-pointer"
+            className="px-4 py-2.5 text-xs font-bold text-white bg-neutral-800 hover:bg-neutral-700 border border-neutral-700 rounded-lg transition-colors cursor-pointer shrink-0"
           >
             ← Continue Shopping
           </button>

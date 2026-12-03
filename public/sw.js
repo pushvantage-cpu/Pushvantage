@@ -1,5 +1,5 @@
 // Push Vantage High-Speed Edge & Offline Cache Service Worker
-const CACHE_NAME = 'pv-cache-v1';
+const CACHE_NAME = 'pv-cache-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -33,8 +33,15 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // Only handle GET requests from the same origin or CDN fonts
-  if (request.method !== 'GET') return;
+  // Only handle GET requests and let search engine/manifest endpoints go straight to network
+  if (
+    request.method !== 'GET' ||
+    url.pathname === '/robots.txt' ||
+    url.pathname === '/sitemap.xml' ||
+    url.pathname === '/manifest.webmanifest'
+  ) {
+    return;
+  }
 
   // Cache-first for images, fonts, and hashed assets
   if (

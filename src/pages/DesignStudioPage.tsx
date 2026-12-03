@@ -116,7 +116,7 @@ export const DesignStudioPage: React.FC = () => {
 
       {/* Header Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="bg-neutral-900 text-white rounded-3xl p-6 sm:p-10 border border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="bg-neutral-900 text-white rounded-3xl p-6 sm:p-10 border border-neutral-800 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
           <div className="space-y-2">
             <div className="text-xs font-mono uppercase tracking-widest text-[#F95700] font-bold">
               Push Vantage Interactive Design Studio
@@ -124,12 +124,12 @@ export const DesignStudioPage: React.FC = () => {
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               See It Before We Sew & Print It
             </h1>
-            <p className="text-xs sm:text-sm text-neutral-300 max-w-2xl font-normal">
+            <p className="text-xs sm:text-sm text-neutral-300 max-w-2xl mx-auto md:mx-0 font-normal">
               Upload your company logo, choose your garment or merchandise, preview front and back positioning, and submit your design directly for quotation or cart checkout.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center justify-center gap-2 shrink-0">
             <button
               onClick={() => openQuoteModal(customSummary)}
               className="px-4 py-2.5 text-xs font-bold text-white bg-[#F95700] hover:bg-[#E04D00] rounded-lg transition-colors cursor-pointer"
@@ -144,9 +144,9 @@ export const DesignStudioPage: React.FC = () => {
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Canvas Column: Visual Mockup (7 cols) */}
-          <div className="lg:col-span-7 bg-white rounded-3xl border border-neutral-200 p-6 sm:p-8 shadow-xs space-y-5">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
+          <div className="lg:col-span-7 bg-white rounded-3xl border border-neutral-200 p-4 sm:p-8 shadow-xs space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs font-bold uppercase tracking-wider text-neutral-800">
                   {currentProduct.name}
                 </span>
@@ -157,7 +157,7 @@ export const DesignStudioPage: React.FC = () => {
               </div>
 
               {/* View Switcher: Front vs Back */}
-              <div className="flex items-center gap-1 p-1 bg-neutral-100 rounded-lg text-xs font-semibold">
+              <div className="flex items-center gap-1 p-1 bg-neutral-100 rounded-lg text-xs font-semibold shrink-0">
                 <button
                   onClick={() => {
                     setViewSide('front');

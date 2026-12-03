@@ -1,0 +1,5 @@
+# SPA fallback for Netlify, Cloudflare Pages, and compatible static hosts
+/robots.txt  /robots.txt  200
+/sitemap.xml  /sitemap.xml  200
+/manifest.webmanifest  /manifest.webmanifest  200
+/*  /index.html  200

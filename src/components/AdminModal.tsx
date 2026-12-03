@@ -46,7 +46,7 @@ export const AdminModal: React.FC = () => {
   } = useRouter();
 
   // Admin Login state - BLANK password for security reasons as instructed by user
-  const [adminEmail, setAdminEmail] = useState('pushvantage@gmail.com');
+  const [adminEmail, setAdminEmail] = useState('info@pushvantage.co.ke');
   const [adminPassword, setAdminPassword] = useState(''); // STRICTLY BLANK by default!
   const [showAdminPassword, setShowAdminPassword] = useState(false);
   const [adminLoginError, setAdminLoginError] = useState('');
@@ -82,7 +82,7 @@ export const AdminModal: React.FC = () => {
 
   if (!isAdminModalOpen) return null;
 
-  const isAdmin = currentUser?.isAdmin || currentUser?.email.toLowerCase() === 'pushvantage@gmail.com';
+  const isAdmin = currentUser?.isAdmin || ['info@pushvantage.co.ke', 'pushvantage@gmail.com'].includes(currentUser?.email.toLowerCase() || '');
 
   // Handle Admin Verification
   const handleAdminAuth = (e: React.FormEvent) => {
@@ -177,7 +177,7 @@ export const AdminModal: React.FC = () => {
                 </span>
               </div>
               <p className="text-xs text-neutral-500 font-mono">
-                Official Admin Email: <strong className="text-neutral-800">pushvantage@gmail.com</strong> · Nairobi, Kenya
+                Official Admin Email: <strong className="text-neutral-800">info@pushvantage.co.ke</strong> · Nairobi, Kenya
               </p>
             </div>
           </div>
@@ -270,7 +270,7 @@ export const AdminModal: React.FC = () => {
               <div className="flex items-center gap-2.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="font-bold">Logged In: Push Vantage Administrator</span>
-                <span className="font-mono text-orange-400 text-[11px]">pushvantage@gmail.com</span>
+                <span className="font-mono text-orange-400 text-[11px]">{currentUser?.email || 'info@pushvantage.co.ke'}</span>
               </div>
               <div className="flex items-center gap-2">
                 <button

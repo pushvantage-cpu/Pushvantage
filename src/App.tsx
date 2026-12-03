@@ -128,7 +128,7 @@ const PageRenderer: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-neutral-50 text-neutral-900 font-sans selection:bg-[#F95700] selection:text-white">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-neutral-50 text-neutral-900 font-sans selection:bg-[#F95700] selection:text-white">
       {/* Navigation Top Bar */}
       <Navbar />
 
@@ -152,7 +152,7 @@ const PageRenderer: React.FC = () => {
         <AuthModal />
       </Suspense>
 
-      {/* Workshop Administration Portal Modal (pushvantage@gmail.com) */}
+      {/* Workshop Administration Portal Modal (info@pushvantage.co.ke) */}
       <Suspense fallback={null}>
         <AdminModal />
       </Suspense>

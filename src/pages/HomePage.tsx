@@ -19,30 +19,30 @@ export const HomePage: React.FC = () => {
         <div className="pointer-events-none absolute -right-20 top-32 w-96 h-96 rounded-full bg-sky-100/50 blur-3xl opacity-50" />
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column: Soft Editorial Copy (7 cols) */}
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-7 space-y-5 text-center lg:text-left flex flex-col items-center lg:items-start">
               <div className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white/70 px-3.5 py-1 text-xs font-semibold text-neutral-800 shadow-2xs">
                 <span className="w-2 h-2 rounded-full bg-[#F95700]" />
-                <span>Nairobi print, workwear & apparel studio</span>
+                <span>We Print. We Brand. We Make You Stand Out.</span>
               </div>
 
-              <h1 className="font-editorial text-5xl sm:text-6xl lg:text-7xl font-extrabold text-[#111827] tracking-tight leading-[1.05]">
+              <h1 className="font-editorial text-4xl sm:text-6xl lg:text-7xl font-extrabold text-[#111827] tracking-tight leading-[1.08]">
                 You think it,{' '}
-                <em className="font-serif italic text-[#F95700] whitespace-nowrap font-bold">
+                <em className="font-serif italic text-[#F95700] sm:whitespace-nowrap font-bold">
                   we sew & brand it.
                 </em>
               </h1>
 
-              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal max-w-xl">
+              <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal max-w-xl mx-auto lg:mx-0">
                 Design custom reflective cargo overalls, company polos, heavyweight hoodies, PPE gear, and gifts in your browser — see your logo on a live mockup, and get it delivered across Kenya.
               </p>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 w-full">
                 <button
                   onClick={() => navigateTo('studio')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#F95700] hover:bg-[#E04D00] rounded-xl shadow-md transition-all cursor-pointer hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#F95700] hover:bg-[#E04D00] rounded-xl shadow-md transition-all cursor-pointer hover:-translate-y-0.5"
                 >
                   <Palette className="w-4 h-4" />
                   <span>Start Designing in Studio</span>
@@ -51,7 +51,7 @@ export const HomePage: React.FC = () => {
 
                 <button
                   onClick={() => navigateTo('shop')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-neutral-800 bg-white hover:bg-neutral-50 border border-[#E8E2D8] rounded-xl shadow-2xs transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-neutral-800 bg-white hover:bg-neutral-50 border border-[#E8E2D8] rounded-xl shadow-2xs transition-colors cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4 text-neutral-600" />
                   <span>Browse Shop</span>
@@ -64,12 +64,12 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Right Column: Clean Floating Mockups (5 cols) */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative mx-auto aspect-square w-full max-w-md">
+            <div className="lg:col-span-5 relative w-full flex justify-center">
+              <div className="relative mx-auto aspect-square w-full max-w-[320px] sm:max-w-md">
                 {/* Overall card */}
                 <div
                   onClick={() => openStudioWithProduct('reflective-cargo-overall')}
-                  className="absolute left-[3%] top-0 w-[48%] -rotate-6 aspect-square overflow-hidden rounded-2xl bg-white shadow-md border border-[#E8E2D8] p-3 transition-transform hover:scale-105 hover:rotate-0 cursor-pointer"
+                  className="absolute left-[4%] top-0 w-[46%] -rotate-6 aspect-square overflow-hidden rounded-2xl bg-white shadow-md border border-[#E8E2D8] p-2.5 sm:p-3 transition-transform hover:scale-105 hover:rotate-0 cursor-pointer"
                 >
                   <OptimizedImage
                     src="/images/product_reflective_overalls_1792390996791.jpg"
@@ -89,7 +89,7 @@ export const HomePage: React.FC = () => {
                 {/* Hoodie card */}
                 <div
                   onClick={() => openStudioWithProduct('heavyweight-corporate-hoodie')}
-                  className="absolute right-0 top-[12%] w-[50%] rotate-3 aspect-square overflow-hidden rounded-2xl bg-white shadow-md border border-[#E8E2D8] p-3 transition-transform hover:scale-105 hover:rotate-0 cursor-pointer"
+                  className="absolute right-[2%] top-[12%] w-[48%] rotate-3 aspect-square overflow-hidden rounded-2xl bg-white shadow-md border border-[#E8E2D8] p-2.5 sm:p-3 transition-transform hover:scale-105 hover:rotate-0 cursor-pointer"
                 >
                   <OptimizedImage
                     src="/images/shop_hoodies_sweatshirts_1792391772659.jpg"
@@ -109,7 +109,7 @@ export const HomePage: React.FC = () => {
                 {/* Mug card */}
                 <div
                   onClick={() => openStudioWithProduct('ceramic-mugs-drinkware')}
-                  className="absolute bottom-2 left-[14%] w-[44%] -rotate-3 aspect-square overflow-hidden rounded-2xl bg-white shadow-md border border-[#E8E2D8] p-3 transition-transform hover:scale-105 hover:rotate-0 cursor-pointer"
+                  className="absolute bottom-2 left-[18%] w-[44%] -rotate-3 aspect-square overflow-hidden rounded-2xl bg-white shadow-md border border-[#E8E2D8] p-2.5 sm:p-3 transition-transform hover:scale-105 hover:rotate-0 cursor-pointer"
                 >
                   <OptimizedImage
                     src="/images/shop_branded_mugs_drinkware_1792391771954.jpg"
@@ -133,19 +133,19 @@ export const HomePage: React.FC = () => {
 
       {/* 2. THE DESIGN STUDIO STEPS — Simple 4-Step Process */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="border-t border-[#E8E2D8] pt-12">
-          <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] uppercase text-[#F95700] mb-2">
+        <div className="border-t border-[#E8E2D8] pt-12 text-center sm:text-left">
+          <div className="flex items-center justify-center sm:justify-start gap-2 text-xs font-bold tracking-[0.16em] uppercase text-[#F95700] mb-2">
             <span className="w-5 h-[1.5px] bg-[#F95700]" />
             <span>THE DESIGN STUDIO</span>
           </div>
           <h2 className="font-editorial text-3xl sm:text-4xl font-extrabold text-[#111827]">
             See it before we sew & print it
           </h2>
-          <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-xl">
+          <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-xl mx-auto sm:mx-0">
             Our browser studio renders your logo directly on the real garment — what you see on screen is exactly how we tailor, print, and embroider.
           </p>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-left">
             <div className="relative rounded-2xl border border-[#E8E2D8] bg-white p-6 shadow-2xs">
               <span className="absolute right-4 top-4 font-editorial text-2xl italic text-neutral-300">1</span>
               <div className="w-9 h-9 rounded-xl bg-orange-50 text-[#F95700] flex items-center justify-center font-bold text-base">
@@ -183,7 +183,7 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-6">
+          <div className="mt-6 flex justify-center sm:justify-start">
             <button
               onClick={() => navigateTo('studio')}
               className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-white bg-[#F95700] hover:bg-[#E04D00] rounded-xl shadow-sm transition-colors cursor-pointer"
@@ -198,9 +198,9 @@ export const HomePage: React.FC = () => {
       {/* 3. STRAIGHT-UP CATALOGUE CARDS — Exact styling matching the reference */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="border-t border-[#E8E2D8] pt-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div className="flex flex-col sm:flex-row items-center sm:items-end text-center sm:text-left justify-between gap-4 mb-6">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] uppercase text-[#F95700] mb-2">
+              <div className="flex items-center justify-center sm:justify-start gap-2 text-xs font-bold tracking-[0.16em] uppercase text-[#F95700] mb-2">
                 <span className="w-5 h-[1.5px] bg-[#F95700]" />
                 <span>POPULAR GEAR & MERCHANDISE</span>
               </div>
@@ -252,7 +252,7 @@ export const HomePage: React.FC = () => {
 
       {/* 4. SOFT CALL TO ACTION BANNER */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="rounded-3xl border border-[#E8E2D8] bg-white p-8 sm:p-12 shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="rounded-3xl border border-[#E8E2D8] bg-white p-6 sm:p-12 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 text-center md:text-left">
           <div className="space-y-2 max-w-xl">
             <h3 className="font-editorial text-2xl sm:text-3xl font-extrabold text-[#111827]">
               Need a custom quote or physical fabric sample?
@@ -261,7 +261,7 @@ export const HomePage: React.FC = () => {
               We work with corporate brands, schools, construction contractors, and creative teams across Nairobi and nationwide.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 shrink-0">
             <a
               href={COMPANY_INFO.whatsappUrl}
               target="_blank"

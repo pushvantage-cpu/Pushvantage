@@ -42,9 +42,9 @@ export const ShopPage: React.FC = () => {
     <div className="pb-24 pt-6 space-y-12">
       {/* Editorial Header Section — Exact layout from reference with soft writings */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-4">
-        <div className="max-w-2xl space-y-3">
+        <div className="max-w-2xl mx-auto sm:mx-0 space-y-3 text-center sm:text-left">
           {/* Eyebrow */}
-          <div className="flex items-center gap-2 text-xs font-bold tracking-[0.16em] uppercase text-[#F95700]">
+          <div className="flex items-center justify-center sm:justify-start gap-2 text-xs font-bold tracking-[0.16em] uppercase text-[#F95700]">
             <span className="w-5 h-[1.5px] bg-[#F95700]" />
             <span>SHOP</span>
           </div>
@@ -83,7 +83,7 @@ export const ShopPage: React.FC = () => {
           </div>
 
           {/* Clean Search Input */}
-          <div className="relative min-w-[220px]">
+          <div className="relative w-full md:w-60 shrink-0">
             <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"

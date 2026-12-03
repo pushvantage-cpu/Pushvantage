@@ -1,6 +1,6 @@
 import React from 'react';
 import { useRouter } from '../context/RouterContext';
-import { PvBrandMark } from './Logo';
+import { Logo } from './Logo';
 import { COMPANY_INFO } from '../data/companyData';
 
 const SOCIAL_LINKS = [
@@ -26,7 +26,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Instagram',
-    url: 'https://www.instagram.com/pushvantage',
+    url: COMPANY_INFO.instagramUrl,
     hoverBg: 'hover:bg-gradient-to-tr hover:from-amber-500 hover:to-fuchsia-600 hover:text-white hover:border-pink-500',
     icon: (
       <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -36,7 +36,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'Facebook',
-    url: 'https://www.facebook.com/pushvantage',
+    url: COMPANY_INFO.facebookUrl,
     hoverBg: 'hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2]',
     icon: (
       <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
@@ -72,35 +72,31 @@ export const Footer: React.FC = () => {
   return (
     <footer className="bg-[#201934] text-white">
       {/* 3-Column Clean Editorial Grid matching the reference screenshot */}
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:grid-cols-3 text-center sm:text-left">
         {/* Column 1: Brand Logo & Profile */}
-        <div className="space-y-3">
-          <div
+        <div className="space-y-3 flex flex-col items-center sm:items-start">
+          <button
+            type="button"
             onClick={() => navigateTo('home')}
-            className="flex items-center gap-2.5 cursor-pointer select-none"
+            className="cursor-pointer select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6E14] rounded-2xl"
+            aria-label="Push Vantage Ltd Home"
           >
-            <PvBrandMark size={32} />
-            <div className="font-sans font-black tracking-tight text-xl lowercase leading-none">
-              <span className="text-[#FF6E14]">push</span>
-              <span className="text-white">vantage</span>
-              <span className="ml-1 text-[10px] font-bold text-[#1E88E5] uppercase tracking-wider">
-                LTD
-              </span>
-            </div>
-          </div>
+            <Logo size="lg" variant="light" />
+          </button>
           <p className="mt-3 max-w-xs text-sm text-white/70 leading-relaxed">
             Custom apparel, print & branding studio in Nairobi. Sew It. Brand It. Print It.
           </p>
-          <p className="text-xs text-white/60 leading-normal">
-            Nairobi, Kenya · Prompt delivery across Nairobi & nationwide dispatch
+          <p className="text-xs text-white/70 leading-relaxed max-w-xs">
+            {COMPANY_INFO.addressLine1}<br />
+            {COMPANY_INFO.addressLine2}
           </p>
 
-          {/* Social Media Icons after Nairobi, Kenya */}
-          <div className="pt-2">
+          {/* Social Media Icons after location */}
+          <div className="pt-2 flex flex-col items-center sm:items-start">
             <p className="text-[11px] font-bold text-[#FF6E14] uppercase tracking-wider mb-2">
               Follow & Connect
             </p>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
               {SOCIAL_LINKS.map((item) => (
                 <a
                   key={item.name}
@@ -119,13 +115,13 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Column 2: GET IN TOUCH */}
-        <div className="text-sm space-y-2">
+        <div className="text-sm space-y-2 flex flex-col items-center sm:items-start">
           <h3 className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#FF6E14]">
             GET IN TOUCH
           </h3>
           <p className="mt-3 text-white/85">
             <a href={`tel:${COMPANY_INFO.phoneRaw}`} className="hover:underline tabular-nums">
-              +254 725 356 926
+              {COMPANY_INFO.phoneDisplay}
             </a>
           </p>
           <p className="text-white/85">
@@ -133,31 +129,25 @@ export const Footer: React.FC = () => {
               {COMPANY_INFO.email}
             </a>
           </p>
-          <p className="text-white/70">
-            Mon–Sat 8:00am–6:00pm
+          <p className="text-white/75 text-xs leading-relaxed">
+            {COMPANY_INFO.addressLine1}<br />
+            {COMPANY_INFO.addressLine2}
           </p>
           <p className="text-white/70">
-            <a
-              href={COMPANY_INFO.tiktokUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:underline"
-            >
-              TikTok @pushvantage
-            </a>
+            Mon–Sat 8:00am–6:00pm
           </p>
         </div>
 
         {/* Column 3: EXPLORE */}
-        <div className="text-sm">
+        <div className="text-sm flex flex-col items-center sm:items-start">
           <h3 className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-[#FF6E14]">
             EXPLORE
           </h3>
-          <ul className="mt-3 grid grid-cols-2 gap-y-2 gap-x-4 text-white/85">
+          <ul className="mt-3 grid grid-cols-2 gap-y-2 gap-x-6 text-white/85 w-full max-w-xs sm:max-w-none">
             <li>
               <button
                 onClick={() => navigateTo('shop')}
-                className="hover:underline cursor-pointer text-left"
+                className="hover:underline cursor-pointer sm:text-left"
               >
                 Shop
               </button>
@@ -165,7 +155,7 @@ export const Footer: React.FC = () => {
             <li>
               <button
                 onClick={() => navigateTo('studio')}
-                className="hover:underline cursor-pointer text-left"
+                className="hover:underline cursor-pointer sm:text-left"
               >
                 Design Studio
               </button>
@@ -173,7 +163,7 @@ export const Footer: React.FC = () => {
             <li>
               <button
                 onClick={() => navigateTo('gallery')}
-                className="hover:underline cursor-pointer text-left"
+                className="hover:underline cursor-pointer sm:text-left"
               >
                 Gallery
               </button>
@@ -181,7 +171,7 @@ export const Footer: React.FC = () => {
             <li>
               <button
                 onClick={() => navigateTo('about')}
-                className="hover:underline cursor-pointer text-left"
+                className="hover:underline cursor-pointer sm:text-left"
               >
                 About Us
               </button>
@@ -189,7 +179,7 @@ export const Footer: React.FC = () => {
             <li>
               <button
                 onClick={() => navigateTo('faqs')}
-                className="hover:underline cursor-pointer text-left"
+                className="hover:underline cursor-pointer sm:text-left"
               >
                 FAQ
               </button>
@@ -197,7 +187,7 @@ export const Footer: React.FC = () => {
             <li>
               <button
                 onClick={() => navigateTo('contact')}
-                className="hover:underline cursor-pointer text-left"
+                className="hover:underline cursor-pointer sm:text-left"
               >
                 Contact
               </button>
@@ -205,7 +195,7 @@ export const Footer: React.FC = () => {
             <li>
               <button
                 onClick={() => navigateTo('how-it-works')}
-                className="hover:underline cursor-pointer text-left"
+                className="hover:underline cursor-pointer sm:text-left"
               >
                 How It Works
               </button>
@@ -213,15 +203,15 @@ export const Footer: React.FC = () => {
             <li>
               <button
                 onClick={openAuthModal}
-                className="hover:underline cursor-pointer text-left text-[#FF6E14] font-medium"
+                className="hover:underline cursor-pointer sm:text-left text-[#FF6E14] font-medium"
               >
                 Customer Sign In
               </button>
             </li>
-            <li>
+            <li className="col-span-2 sm:col-span-1">
               <button
                 onClick={openAdminModal}
-                className="hover:underline cursor-pointer text-left text-neutral-400 hover:text-white"
+                className="hover:underline cursor-pointer sm:text-left text-neutral-400 hover:text-white"
               >
                 Admin Portal
               </button>
@@ -230,13 +220,13 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
-      {/* Admin Tab & Workshop Bar down there */}
+      {/* Bottom Copyright & Socials Bar */}
       <div className="border-t border-white/10 py-5 px-4 bg-black/25">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-4 text-xs">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-2 text-white/60 text-center sm:text-left">
-            <span>© 2026 Push Vantage Ltd · Nairobi, Kenya</span>
+            <span>© 2026 Push Vantage Ltd · {COMPANY_INFO.location}</span>
 
-            {/* Social media icons directly after Nairobi, Kenya */}
+            {/* Social media icons directly after location */}
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10">
               <span className="text-[10px] text-white/50 uppercase tracking-wider font-semibold mr-0.5">Socials:</span>
               {SOCIAL_LINKS.map((item) => (
@@ -253,27 +243,6 @@ export const Footer: React.FC = () => {
                 </a>
               ))}
             </div>
-
-            <span className="hidden sm:inline text-white/30">·</span>
-            <span>
-              Official Email:{' '}
-              <a href={`mailto:${COMPANY_INFO.email}`} className="text-white/80 hover:text-[#FF6E14] underline font-mono">
-                {COMPANY_INFO.email}
-              </a>
-            </span>
-          </div>
-
-          {/* Dedicated Admin Tab Down There */}
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={openAdminModal}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-orange-600/20 hover:bg-orange-600/30 text-orange-300 hover:text-white border border-orange-500/40 text-xs font-bold transition-all cursor-pointer shadow-xs"
-              title="Official Workshop Administration for pushvantage@gmail.com"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#FF6E14]" />
-              <span>Admin Tab (pushvantage@gmail.com)</span>
-            </button>
           </div>
         </div>
       </div>

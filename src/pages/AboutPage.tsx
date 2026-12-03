@@ -15,16 +15,16 @@ export const AboutPage: React.FC = () => {
 
       {/* Header Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="bg-neutral-900 text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden border border-neutral-800">
-          <div className="max-w-3xl space-y-4 relative z-10">
+        <div className="bg-neutral-900 text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden border border-neutral-800 text-center sm:text-left">
+          <div className="max-w-3xl mx-auto sm:mx-0 space-y-4 relative z-10">
             <div className="text-xs font-mono uppercase tracking-widest text-[#F95700] font-semibold">
-              About Push Vantage Ltd · Nairobi, Kenya
+              About Push Vantage Ltd · {COMPANY_INFO.location}
             </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
               Sew It. Brand It. Print It.
             </h1>
             <p className="text-base sm:text-lg text-neutral-300 leading-relaxed font-normal">
-              Push Vantage Ltd is a dedicated apparel manufacturing, personal protective equipment (PPE), industrial workwear, corporate gifting, and garment printing company based in Nairobi, Kenya.
+              Push Vantage Ltd is a dedicated apparel manufacturing, personal protective equipment (PPE), industrial workwear, corporate gifting, and garment printing company located at Push Group Building, Thome, Northern Bypass, Nairobi, Kenya.
             </p>
           </div>
         </div>
@@ -33,7 +33,7 @@ export const AboutPage: React.FC = () => {
       {/* Business Overview & Introduction */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-5 text-center sm:text-left">
             <div className="text-xs font-mono uppercase tracking-wider text-[#F95700] font-semibold">
               Business Overview
             </div>
@@ -49,10 +49,10 @@ export const AboutPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="pt-2 flex flex-wrap gap-4 text-xs font-medium text-neutral-800">
+            <div className="pt-2 flex flex-wrap justify-center sm:justify-start gap-4 text-xs font-medium text-neutral-800">
               <div className="flex items-center gap-2 bg-neutral-100 px-3 py-2 rounded-lg">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span>Nairobi-Based Production Studio</span>
+                <span>Thome, Northern Bypass Studio</span>
               </div>
               <div className="flex items-center gap-2 bg-neutral-100 px-3 py-2 rounded-lg">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600" />

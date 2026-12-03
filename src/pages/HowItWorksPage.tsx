@@ -13,8 +13,8 @@ export const HowItWorksPage: React.FC = () => {
 
       {/* Header Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="bg-neutral-900 text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden border border-neutral-800">
-          <div className="max-w-3xl space-y-4 relative z-10">
+        <div className="bg-neutral-900 text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden border border-neutral-800 text-center sm:text-left">
+          <div className="max-w-3xl mx-auto sm:mx-0 space-y-4 relative z-10">
             <div className="text-xs font-mono uppercase tracking-widest text-[#F95700] font-semibold">
               Client Journey · Push Vantage Ltd
             </div>

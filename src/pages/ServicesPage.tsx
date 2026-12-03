@@ -29,8 +29,8 @@ export const ServicesPage: React.FC = () => {
 
       {/* Hero Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="bg-neutral-900 text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden border border-neutral-800">
-          <div className="max-w-3xl space-y-4 relative z-10">
+        <div className="bg-neutral-900 text-white rounded-3xl p-8 sm:p-14 relative overflow-hidden border border-neutral-800 text-center sm:text-left">
+          <div className="max-w-3xl mx-auto sm:mx-0 space-y-4 relative z-10">
             <div className="text-xs font-mono uppercase tracking-widest text-[#F95700] font-semibold">
               Specialist Services · Push Vantage Ltd
             </div>
@@ -38,7 +38,7 @@ export const ServicesPage: React.FC = () => {
               Comprehensive Printing, Apparel & Workwear Solutions
             </h1>
             <p className="text-base sm:text-lg text-neutral-300 leading-relaxed font-normal">
-              From heavy-duty reflective boiler suits to executive corporate polos and vibrant merchandise printing, we provide end-to-end production with high-precision customization in Nairobi, Kenya.
+              From heavy-duty reflective boiler suits to executive corporate polos and vibrant merchandise printing, we provide end-to-end production with high-precision customization at {COMPANY_INFO.location}.
             </p>
           </div>
         </div>
