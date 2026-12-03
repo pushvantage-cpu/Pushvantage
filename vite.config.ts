@@ -24,6 +24,14 @@ const SITEMAP_PATHS = [
   { path: '/product-details?product=high-vis-safety-vest', changefreq: 'monthly', priority: '0.8' },
   { path: '/product-details?product=branded-golf-umbrella', changefreq: 'monthly', priority: '0.7' },
   { path: '/product-details?product=industrial-safety-helmet', changefreq: 'monthly', priority: '0.8' },
+  { path: '/shop?category=ppe-industrial-workwear', changefreq: 'weekly', priority: '0.8' },
+  { path: '/shop?category=corporate-office-wear', changefreq: 'weekly', priority: '0.8' },
+  { path: '/shop?category=hospitality-hotels-restaurants', changefreq: 'weekly', priority: '0.8' },
+  { path: '/shop?category=school-kids-wear', changefreq: 'weekly', priority: '0.9' },
+  { path: '/shop?category=sportswear-team-apparel', changefreq: 'weekly', priority: '0.8' },
+  { path: '/shop?category=custom-apparel-promotional', changefreq: 'weekly', priority: '0.8' },
+  { path: '/shop?category=corporate-printing-stationery', changefreq: 'weekly', priority: '0.8' },
+  { path: '/shop?category=large-format-signage', changefreq: 'weekly', priority: '0.8' },
 ];
 
 function resolveSiteUrl(env: Record<string, string>): string {

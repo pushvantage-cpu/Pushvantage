@@ -13,6 +13,7 @@ interface NavLinkItem {
 const NAV_LINKS: NavLinkItem[] = [
   { id: 'shop', label: 'Shop' },
   { id: 'services', label: 'Services' },
+  { id: 'gallery', label: 'Gallery' },
   { id: 'studio', label: 'Design Studio' },
   { id: 'contact', label: 'Contact' },
 ];

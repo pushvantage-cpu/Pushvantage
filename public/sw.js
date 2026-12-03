@@ -1,5 +1,5 @@
 // Push Vantage High-Speed Edge Image & Font Cache Service Worker
-const CACHE_NAME = 'pv-cache-v3';
+const CACHE_NAME = 'pv-cache-v4';
 const STATIC_ASSETS = [
   '/images/hero_workwear_production_1792390994823.webp',
   '/images/product_reflective_overalls_1792390996791.webp',

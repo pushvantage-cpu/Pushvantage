@@ -112,6 +112,7 @@ export interface GalleryProject {
   categoryLabel: string;
   description: string;
   image: string;
+  fitMode?: 'cover' | 'contain';
   details: string[];
 }
 

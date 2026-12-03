@@ -68,7 +68,7 @@ export const AboutPage: React.FC = () => {
           <div className="lg:col-span-5">
             <div className="relative rounded-2xl overflow-hidden border border-neutral-200 shadow-md">
               <OptimizedImage
-                src="/images/service_apparel_manufacturing_1792390995327.jpg"
+                src="/assets/aistudio/image_dd591615.png"
                 alt="Apparel manufacturing production floor at Push Vantage Ltd"
                 className="w-full h-auto object-cover"
                 containerClassName="w-full h-full"
