@@ -8,7 +8,7 @@ import {
   QuotationRecord,
   RegisteredAccount,
 } from '../types';
-import { PRODUCTS_CATALOGUE, COMPANY_INFO } from '../data/companyData';
+import { PRODUCTS_CATALOGUE, CATALOGUE_CATEGORIES, COMPANY_INFO } from '../data/companyData';
 
 interface RouterContextType {
   currentPage: PageRoute;
@@ -300,7 +300,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const pageTitles: Record<PageRoute, string> = {
     home: 'Push Vantage Ltd — Apparel, PPE & Branding | Nairobi',
-    shop: 'Products Catalogue: Workwear, School Uniforms, PPE & Print | Push Vantage Ltd',
+    shop: 'Workwear, School Uniforms & PPE Shop | Push Vantage Ltd',
     'product-details': 'Custom Product Details | Push Vantage Ltd Nairobi',
     studio: 'Custom Apparel Design Studio | Push Vantage Ltd Nairobi',
     about: 'About Push Vantage Ltd | Apparel & PPE Studio Nairobi',
@@ -315,7 +315,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const pageDescriptions: Record<PageRoute, string> = {
     home: 'Custom apparel, reflective overalls, industrial PPE, corporate uniforms & printing in Nairobi, Kenya. Get a fast workshop quote from Push Vantage Ltd.',
-    shop: 'Explore PPE & industrial workwear, corporate uniforms, hospitality wear, school uniforms & kids wear, sportswear, stationery, and large-format signage in Nairobi.',
+    shop: 'Shop PPE overalls, corporate wear, school uniforms, sportswear, stationery & signage manufactured to order by Push Vantage Ltd in Nairobi.',
     'product-details': 'Explore fabric specs, sizing, branding options, and bulk quotation pricing from Push Vantage Ltd in Thome, Northern Bypass, Nairobi.',
     studio: 'Preview your company logo on reflective overalls, hoodies, polo shirts, and uniforms with the Push Vantage Ltd interactive Nairobi Design Studio.',
     about: 'Learn about Push Vantage Ltd at Push Group Building, Thome, Northern Bypass, Nairobi — trusted specialists in industrial workwear, PPE, and corporate branding.',
@@ -389,13 +389,22 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         ? PRODUCTS_CATALOGUE.find((p) => p.id === (routeParams.product || selectedProductId))
         : undefined;
 
+    const activeCategory =
+      currentPage === 'shop' && routeParams.category
+        ? CATALOGUE_CATEGORIES.find((c) => c.id === routeParams.category)
+        : undefined;
+
     const title = activeProduct
-      ? `${activeProduct.name} | Push Vantage Ltd Nairobi`
-      : pageTitles[currentPage] || pageTitles.home;
+      ? `${activeProduct.name} | Push Vantage Ltd`
+      : activeCategory
+        ? `${activeCategory.title} | Push Vantage Ltd Nairobi`
+        : pageTitles[currentPage] || pageTitles.home;
 
     const description = activeProduct
       ? `${activeProduct.description.slice(0, 148).trim()}...`
-      : pageDescriptions[currentPage] || pageDescriptions.home;
+      : activeCategory
+        ? `${activeCategory.shortDesc.slice(0, 148).trim()}`
+        : pageDescriptions[currentPage] || pageDescriptions.home;
 
     const origin = window.location.origin;
     const canonicalPath =
@@ -403,10 +412,13 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         ? '/'
         : currentPage === 'product-details' && activeProduct
           ? `/product-details?product=${encodeURIComponent(activeProduct.id)}`
-          : `/${currentPage}`;
+          : activeCategory
+            ? `/shop?category=${encodeURIComponent(activeCategory.id)}`
+            : `/${currentPage}`;
     const canonicalUrl = `${origin}${canonicalPath}`;
-    const ogImagePath = activeProduct?.image || '/images/hero_workwear_production_1792390994823.jpg';
-    const ogImageUrl = ogImagePath.startsWith('http') ? ogImagePath : `${origin}${ogImagePath}`;
+    const ogImageUrl = `${origin}/images/og-logo.jpg`;
+    const productImagePath = activeProduct?.image || '/images/og-logo.jpg';
+    const productImageUrl = productImagePath.startsWith('http') ? productImagePath : `${origin}${productImagePath}`;
 
     document.title = title;
 
@@ -445,6 +457,41 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     }
     canonicalEl.setAttribute('href', canonicalUrl);
 
+    // Dynamic BreadcrumbList Schema.org JSON-LD for Google Search rich paths
+    const existingBreadcrumbLd = document.getElementById('pv-breadcrumb-jsonld');
+    if (currentPage !== 'home') {
+      const breadcrumbItems: Array<{ '@type': string; position: number; name: string; item: string }> = [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+      ];
+      if (activeProduct) {
+        breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: 'Shop', item: `${origin}/shop` });
+        breadcrumbItems.push({ '@type': 'ListItem', position: 3, name: activeProduct.name, item: canonicalUrl });
+      } else if (activeCategory) {
+        breadcrumbItems.push({ '@type': 'ListItem', position: 2, name: 'Shop', item: `${origin}/shop` });
+        breadcrumbItems.push({ '@type': 'ListItem', position: 3, name: activeCategory.title, item: canonicalUrl });
+      } else {
+        breadcrumbItems.push({
+          '@type': 'ListItem',
+          position: 2,
+          name: (pageTitles[currentPage] || currentPage).split('|')[0].trim(),
+          item: canonicalUrl,
+        });
+      }
+      const bcScript = existingBreadcrumbLd || document.createElement('script');
+      bcScript.id = 'pv-breadcrumb-jsonld';
+      bcScript.setAttribute('type', 'application/ld+json');
+      bcScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbItems,
+      });
+      if (!existingBreadcrumbLd) {
+        document.head.appendChild(bcScript);
+      }
+    } else if (existingBreadcrumbLd) {
+      existingBreadcrumbLd.remove();
+    }
+
     const existingProductLd = document.getElementById('pv-dynamic-jsonld');
     if (activeProduct) {
       const ldScript = existingProductLd || document.createElement('script');
@@ -454,8 +501,9 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         '@context': 'https://schema.org',
         '@type': 'Product',
         name: activeProduct.name,
+        sku: activeProduct.id,
         description: activeProduct.description,
-        image: ogImageUrl,
+        image: productImageUrl,
         category: activeProduct.categoryLabel,
         brand: {
           '@type': 'Brand',

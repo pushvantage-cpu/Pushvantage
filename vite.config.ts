@@ -34,17 +34,34 @@ const SITEMAP_PATHS = [
   { path: '/shop?category=large-format-signage', changefreq: 'weekly', priority: '0.8' },
 ];
 
-function resolveSiteUrl(env: Record<string, string>): string {
-  const raw =
-    env.VITE_SITE_URL ||
-    (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : '') ||
-    (env.VERCEL_URL ? `https://${env.VERCEL_URL}` : '') ||
-    env.APP_URL ||
-    'https://pushvantage.co.ke';
-
+function normalizeValidSiteUrl(raw?: string): string | null {
+  if (!raw) return null;
   const trimmed = raw.trim().replace(/\/+$/, '');
-  if (!trimmed || trimmed === 'MY_APP_URL') return 'https://pushvantage.co.ke';
-  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  if (!trimmed || trimmed === 'MY_APP_URL') return null;
+  const withProto = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  try {
+    const parsed = new URL(withProto);
+    if (!parsed.hostname.includes('.') && parsed.hostname !== 'localhost') {
+      return null;
+    }
+    return parsed.origin;
+  } catch {
+    return null;
+  }
+}
+
+function resolveSiteUrl(env: Record<string, string>): string {
+  const candidates = [
+    env.VITE_SITE_URL,
+    env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined,
+    env.VERCEL_URL ? `https://${env.VERCEL_URL}` : undefined,
+    env.APP_URL,
+  ];
+  for (const candidate of candidates) {
+    const valid = normalizeValidSiteUrl(candidate);
+    if (valid) return valid;
+  }
+  return 'https://pushvantage.co.ke';
 }
 
 function seoHostingPlugin(siteUrl: string, googleSiteVerification: string): Plugin {
