@@ -63,25 +63,89 @@ export const HomePage: React.FC = () => {
               </p>
             </div>
 
-            {/* Right Column: Clean Floating Mockups (5 cols) */}
+            {/* Right Column: Showcase Mockups (Clean 3-col grid on mobile phones, staggered collage on sm+) */}
             <div className="lg:col-span-5 min-w-0 relative w-full flex justify-center">
-              <div className="relative mx-auto aspect-square w-full max-w-[260px] sm:max-w-md">
+              {/* Mobile Phone View: Perfectly aligned 3-card 4:3 grid with full-bleed photo fit */}
+              <div className="grid grid-cols-3 gap-2 w-full max-w-md mx-auto sm:hidden">
+                <button
+                  type="button"
+                  onClick={() => openStudioWithProduct('reflective-cargo-overall')}
+                  className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-sm border border-[#E8E2D8] text-center cursor-pointer active:scale-[0.98] transition-transform"
+                >
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                    <OptimizedImage
+                      src="/images/product_reflective_overalls_1792390996791.jpg"
+                      alt="Reflective Cargo Overalls"
+                      priority={true}
+                      className="w-full h-full object-cover object-center"
+                      containerClassName="w-full h-full"
+                    />
+                  </div>
+                  <div className="border-t border-[#E8E2D8] px-1 py-1.5 bg-white flex flex-col items-center">
+                    <span className="text-[11px] font-bold text-neutral-900 leading-tight">Overalls</span>
+                    <span className="text-[9px] font-editorial italic font-bold text-[#F95700] leading-tight mt-0.5">Quote</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => openStudioWithProduct('heavyweight-corporate-hoodie')}
+                  className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-sm border border-[#E8E2D8] text-center cursor-pointer active:scale-[0.98] transition-transform"
+                >
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                    <OptimizedImage
+                      src="/images/shop_hoodies_sweatshirts_1792391772659.jpg"
+                      alt="Corporate Hoodie"
+                      priority={true}
+                      className="w-full h-full object-cover object-center"
+                      containerClassName="w-full h-full"
+                    />
+                  </div>
+                  <div className="border-t border-[#E8E2D8] px-1 py-1.5 bg-white flex flex-col items-center">
+                    <span className="text-[11px] font-bold text-neutral-900 leading-tight">Hoodie</span>
+                    <span className="text-[9px] font-editorial italic font-bold text-[#F95700] leading-tight mt-0.5">Custom</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => openStudioWithProduct('ceramic-mugs-drinkware')}
+                  className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-sm border border-[#E8E2D8] text-center cursor-pointer active:scale-[0.98] transition-transform"
+                >
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-100">
+                    <OptimizedImage
+                      src="/images/shop_branded_mugs_drinkware_1792391771954.jpg"
+                      alt="Drinkware"
+                      priority={true}
+                      className="w-full h-full object-cover object-center"
+                      containerClassName="w-full h-full"
+                    />
+                  </div>
+                  <div className="border-t border-[#E8E2D8] px-1 py-1.5 bg-white flex flex-col items-center">
+                    <span className="text-[11px] font-bold text-neutral-900 leading-tight">Drinkware</span>
+                    <span className="text-[9px] font-editorial italic font-bold text-[#F95700] leading-tight mt-0.5">Branded</span>
+                  </div>
+                </button>
+              </div>
+
+              {/* Tablet & Desktop View: Signature Floating Mockup Collage */}
+              <div className="hidden sm:block relative mx-auto aspect-square w-full max-w-md">
                 {/* Overall card */}
                 <div
                   onClick={() => openStudioWithProduct('reflective-cargo-overall')}
-                  className="absolute left-[4%] top-0 w-[46%] -rotate-6 aspect-square overflow-hidden rounded-2xl bg-white shadow-md border border-[#E8E2D8] p-2.5 sm:p-3 transition-transform hover:scale-105 hover:rotate-0 cursor-pointer"
+                  className="absolute left-[2%] top-[2%] w-[52%] -rotate-3 aspect-[4/3] overflow-hidden rounded-2xl bg-white shadow-md border-4 border-white transition-transform hover:scale-105 hover:rotate-0 cursor-pointer"
                 >
                   <OptimizedImage
                     src="/images/product_reflective_overalls_1792390996791.jpg"
                     alt="Reflective Cargo Overalls"
                     priority={true}
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-cover object-center"
                     containerClassName="w-full h-full"
                   />
-                  <span className="absolute left-2.5 top-2.5 rounded bg-white/95 px-2 py-0.5 text-[9px] font-bold text-neutral-800 border border-neutral-200">
+                  <span className="absolute left-2.5 top-2.5 z-10 rounded bg-white/95 px-2 py-0.5 text-[9px] font-bold text-neutral-800 border border-neutral-200">
                     Overalls
                   </span>
-                  <span className="absolute bottom-2.5 right-2.5 rounded bg-neutral-900 px-2 py-0.5 font-editorial text-[11px] font-bold italic text-white">
+                  <span className="absolute bottom-2.5 right-2.5 z-10 rounded bg-neutral-900 px-2 py-0.5 font-editorial text-[11px] font-bold italic text-white">
                     Quote
                   </span>
                 </div>
@@ -89,19 +153,19 @@ export const HomePage: React.FC = () => {
                 {/* Hoodie card */}
                 <div
                   onClick={() => openStudioWithProduct('heavyweight-corporate-hoodie')}
-                  className="absolute right-[2%] top-[12%] w-[48%] rotate-3 aspect-square overflow-hidden rounded-2xl bg-white shadow-md border border-[#E8E2D8] p-2.5 sm:p-3 transition-transform hover:scale-105 hover:rotate-0 cursor-pointer"
+                  className="absolute right-[2%] top-[18%] w-[54%] rotate-3 aspect-[4/3] overflow-hidden rounded-2xl bg-white shadow-md border-4 border-white transition-transform hover:scale-105 hover:rotate-0 cursor-pointer"
                 >
                   <OptimizedImage
                     src="/images/shop_hoodies_sweatshirts_1792391772659.jpg"
                     alt="Corporate Hoodie"
                     priority={true}
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-cover object-center"
                     containerClassName="w-full h-full"
                   />
-                  <span className="absolute left-2.5 top-2.5 rounded bg-white/95 px-2 py-0.5 text-[9px] font-bold text-neutral-800 border border-neutral-200">
+                  <span className="absolute left-2.5 top-2.5 z-10 rounded bg-white/95 px-2 py-0.5 text-[9px] font-bold text-neutral-800 border border-neutral-200">
                     Hoodie
                   </span>
-                  <span className="absolute bottom-2.5 right-2.5 rounded bg-neutral-900 px-2 py-0.5 font-editorial text-[11px] font-bold italic text-white">
+                  <span className="absolute bottom-2.5 right-2.5 z-10 rounded bg-neutral-900 px-2 py-0.5 font-editorial text-[11px] font-bold italic text-white">
                     Custom
                   </span>
                 </div>
@@ -109,19 +173,19 @@ export const HomePage: React.FC = () => {
                 {/* Mug card */}
                 <div
                   onClick={() => openStudioWithProduct('ceramic-mugs-drinkware')}
-                  className="absolute bottom-2 left-[18%] w-[44%] -rotate-3 aspect-square overflow-hidden rounded-2xl bg-white shadow-md border border-[#E8E2D8] p-2.5 sm:p-3 transition-transform hover:scale-105 hover:rotate-0 cursor-pointer"
+                  className="absolute bottom-[4%] left-[16%] w-[50%] -rotate-2 aspect-[4/3] overflow-hidden rounded-2xl bg-white shadow-md border-4 border-white transition-transform hover:scale-105 hover:rotate-0 cursor-pointer"
                 >
                   <OptimizedImage
                     src="/images/shop_branded_mugs_drinkware_1792391771954.jpg"
                     alt="Drinkware"
                     priority={true}
-                    className="w-full h-full object-contain"
+                    className="w-full h-full object-cover object-center"
                     containerClassName="w-full h-full"
                   />
-                  <span className="absolute left-2.5 top-2.5 rounded bg-white/95 px-2 py-0.5 text-[9px] font-bold text-neutral-800 border border-neutral-200">
+                  <span className="absolute left-2.5 top-2.5 z-10 rounded bg-white/95 px-2 py-0.5 text-[9px] font-bold text-neutral-800 border border-neutral-200">
                     Drinkware
                   </span>
-                  <span className="absolute bottom-2.5 right-2.5 rounded bg-neutral-900 px-2 py-0.5 font-editorial text-[11px] font-bold italic text-white">
+                  <span className="absolute bottom-2.5 right-2.5 z-10 rounded bg-neutral-900 px-2 py-0.5 font-editorial text-[11px] font-bold italic text-white">
                     Branded
                   </span>
                 </div>
@@ -224,11 +288,11 @@ export const HomePage: React.FC = () => {
                 onClick={() => openStudioWithProduct(product.id)}
                 className="group bg-white rounded-2xl border border-[#E8E2D8] overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between cursor-pointer hover:-translate-y-1"
               >
-                <div className="aspect-square bg-white relative p-6 flex items-center justify-center overflow-hidden">
+                <div className="aspect-[4/3] bg-neutral-100 relative overflow-hidden">
                   <OptimizedImage
                     src={product.image}
                     alt={product.name}
-                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                     containerClassName="w-full h-full"
                   />
                   <span className="absolute top-3 left-3 bg-white/95 border border-[#E8E2D8] text-neutral-700 text-[10px] font-semibold px-2 py-0.5 rounded shadow-2xs z-10">

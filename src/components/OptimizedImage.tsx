@@ -31,9 +31,9 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
     }
   }, [src]);
 
-  // If local jpg/png image, generate WebP path for modern browsers
+  // Only rewrite to .webp for verified /images/ assets that ship with .webp siblings
   const webpSrc =
-    src && (src.endsWith('.jpg') || src.endsWith('.jpeg') || src.endsWith('.png'))
+    src && src.startsWith('/images/') && /\.(jpg|jpeg|png)$/i.test(src)
       ? src.replace(/\.(jpg|jpeg|png)$/i, '.webp')
       : null;
 
@@ -56,18 +56,19 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
           <span className="text-[10px] text-neutral-400 mt-1">Push Vantage Studio</span>
         </div>
       ) : (
-        <picture className="w-full h-full flex items-center justify-center">
+        <picture className="block w-full h-full">
           {webpSrc && <source srcSet={webpSrc} type="image/webp" />}
           <img
             ref={imgRef}
             src={src}
             alt={alt}
+            referrerPolicy="no-referrer"
             loading={priority ? 'eager' : 'lazy'}
-            decoding="async"
+            decoding={priority ? 'sync' : 'async'}
             fetchPriority={priority ? 'high' : 'auto'}
             onLoad={() => setIsLoaded(true)}
             onError={() => setHasError(true)}
-            className={`${className} relative z-[1] opacity-100`}
+            className={`${className} relative z-[1] block w-full h-full opacity-100`}
             {...props}
           />
         </picture>

@@ -159,3 +159,48 @@ export interface RegisteredAccount {
   createdAt: string;
 }
 
+export type CatalogueCategoryCode = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+
+export interface CatalogueSubcategory {
+  id: string;
+  title: string;
+  description: string;
+  items: string[];
+}
+
+export interface CatalogueCategory {
+  id: string;
+  code: CatalogueCategoryCode;
+  title: string;
+  shortDesc: string;
+  longDesc: string;
+  audienceNote: string;
+  image: string;
+  imageAlt: string;
+  featured?: boolean;
+  studioProductId?: string;
+  brandingMethods: string[];
+  subcategories: CatalogueSubcategory[];
+}
+
+export interface TargetCustomerSegment {
+  id: string;
+  title: string;
+  offering: string;
+  categoryId: string;
+  iconKey:
+    | 'building'
+    | 'factory'
+    | 'hardhat'
+    | 'stethoscope'
+    | 'hotel'
+    | 'utensils'
+    | 'graduation'
+    | 'book'
+    | 'trophy'
+    | 'church'
+    | 'globe'
+    | 'users'
+    | 'baby'
+    | 'sparkles';
+}

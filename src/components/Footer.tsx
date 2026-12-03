@@ -149,7 +149,15 @@ export const Footer: React.FC = () => {
                 onClick={() => navigateTo('shop')}
                 className="hover:underline cursor-pointer sm:text-left"
               >
-                Shop
+                Shop &amp; Catalogue
+              </button>
+            </li>
+            <li>
+              <button
+                onClick={() => navigateTo('services')}
+                className="hover:underline cursor-pointer sm:text-left"
+              >
+                Services
               </button>
             </li>
             <li>

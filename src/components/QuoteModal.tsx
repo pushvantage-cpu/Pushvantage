@@ -252,24 +252,33 @@ export const QuoteModal: React.FC = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Product / Service */}
                 <div>
-                  <label className="block text-xs font-bold text-neutral-800 mb-1">
+                  <label htmlFor="quote-product-input" className="block text-xs font-bold text-neutral-800 mb-1">
                     Service or Product <span className="text-red-500">*</span>
                   </label>
-                  <select
+                  <input
+                    id="quote-product-input"
+                    type="text"
+                    list="quote-product-presets"
                     value={formData.serviceOrProduct}
                     onChange={(e) => setFormData({ ...formData, serviceOrProduct: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F95700] bg-white"
-                  >
-                    <option value="Reflective Cargo Overalls">Reflective Cargo Overalls (One-Piece Boiler Suits)</option>
-                    <option value="Two-Piece Workwear (Jacket & Cargo Trousers)">Two-Piece Workwear (Jacket & Cargo Trousers)</option>
-                    <option value="Personal Protective Equipment (PPE)">Personal Protective Equipment (PPE)</option>
-                    <option value="Executive Branded Polo Shirts">Executive Branded Polo Shirts</option>
-                    <option value="Custom Heavyweight T-Shirts">Custom Heavyweight T-Shirts</option>
-                    <option value="Corporate Staff Uniforms & Office Apparel">Corporate Staff Uniforms & Office Apparel</option>
-                    <option value="Custom Printing & Screen Branding">Custom Printing & Screen Branding</option>
-                    <option value="Corporate Gifts & Promotional Merchandise">Corporate Gifts & Promotional Merchandise</option>
-                    <option value="Other Custom Apparel / Inquiries">Other Custom Apparel / Inquiries</option>
-                  </select>
+                    placeholder="e.g. School Uniforms — School sweaters"
+                    className={`w-full px-3 py-2 text-sm border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#F95700] bg-white ${
+                      errors.serviceOrProduct ? 'border-red-500 bg-red-50/50' : 'border-neutral-300'
+                    }`}
+                  />
+                  <datalist id="quote-product-presets">
+                    <option value="PPE & Industrial Workwear — Reflective Cargo Overalls" />
+                    <option value="Corporate & Office Wear — Corporate Shirts & Polo T-Shirts" />
+                    <option value="Hospitality, Hotels & Restaurant Wear — Chef & Housekeeping Uniforms" />
+                    <option value="School & Kids Wear — School Uniforms, Sportswear & Kids Clothing" />
+                    <option value="Sportswear & Team Apparel — Custom Sports Jerseys & Tracksuits" />
+                    <option value="Custom Apparel & Promotional Clothing — Custom T-Shirts & Branded Hoodies" />
+                    <option value="Corporate Printing & Stationery — Business Cards, Notebooks & Profiles" />
+                    <option value="Large-Format Printing & Signage — Banners, Vehicle & Shop Signage" />
+                  </datalist>
+                  {errors.serviceOrProduct && (
+                    <p className="text-xs text-red-500 mt-1">{errors.serviceOrProduct}</p>
+                  )}
                 </div>
 
                 {/* Customization Type */}

@@ -1,12 +1,11 @@
-// Push Vantage High-Speed Edge & Offline Cache Service Worker
-const CACHE_NAME = 'pv-cache-v2';
+// Push Vantage High-Speed Edge Image & Font Cache Service Worker
+const CACHE_NAME = 'pv-cache-v3';
 const STATIC_ASSETS = [
-  '/',
-  '/index.html',
   '/images/hero_workwear_production_1792390994823.webp',
   '/images/product_reflective_overalls_1792390996791.webp',
   '/images/shop_hoodies_sweatshirts_1792391772659.webp',
   '/images/shop_branded_mugs_drinkware_1792391771954.webp',
+  '/assets/aistudio/08527e78-a2b5-423d-afc0-5f4b3cb2ae2c-Photoroom_e38fd887.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -33,9 +32,12 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // Only handle GET requests and let search engine/manifest endpoints go straight to network
+  // Let HTML navigations and SEO endpoints go straight to network so updates always appear immediately
   if (
     request.method !== 'GET' ||
+    request.mode === 'navigate' ||
+    url.pathname === '/' ||
+    url.pathname === '/index.html' ||
     url.pathname === '/robots.txt' ||
     url.pathname === '/sitemap.xml' ||
     url.pathname === '/manifest.webmanifest'
@@ -43,10 +45,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for images, fonts, and hashed assets
+  // Cache-first for images, uploaded brand assets, and CDN fonts
   if (
     url.pathname.startsWith('/images/') ||
-    url.pathname.startsWith('/assets/') ||
+    url.pathname.startsWith('/assets/aistudio/') ||
     url.origin.includes('fonts.gstatic.com') ||
     url.origin.includes('fonts.googleapis.com')
   ) {
@@ -66,24 +68,6 @@ self.addEventListener('fetch', (event) => {
           })
           .catch(() => cachedResponse);
       })
-    );
-    return;
-  }
-
-  // Stale-while-revalidate for HTML and scripts
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const responseToCache = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => {
-              cache.put(request, responseToCache);
-            });
-          }
-          return networkResponse;
-        })
-        .catch(() => caches.match(request).then((res) => res || caches.match('/')))
     );
   }
 });

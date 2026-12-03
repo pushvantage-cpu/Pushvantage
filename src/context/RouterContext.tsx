@@ -300,7 +300,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const pageTitles: Record<PageRoute, string> = {
     home: 'Push Vantage Ltd — Apparel, PPE & Branding | Nairobi',
-    shop: 'Shop Workwear, Reflective Overalls & PPE | Push Vantage Ltd',
+    shop: 'Products Catalogue: Workwear, School Uniforms, PPE & Print | Push Vantage Ltd',
     'product-details': 'Custom Product Details | Push Vantage Ltd Nairobi',
     studio: 'Custom Apparel Design Studio | Push Vantage Ltd Nairobi',
     about: 'About Push Vantage Ltd | Apparel & PPE Studio Nairobi',
@@ -315,7 +315,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const pageDescriptions: Record<PageRoute, string> = {
     home: 'Custom apparel, reflective overalls, industrial PPE, corporate uniforms & printing in Nairobi, Kenya. Get a fast workshop quote from Push Vantage Ltd.',
-    shop: 'Order custom reflective cargo overalls, hoodies, polo shirts, PPE helmets, and branded corporate merchandise in Nairobi, Kenya from Push Vantage Ltd.',
+    shop: 'Explore PPE & industrial workwear, corporate uniforms, hospitality wear, school uniforms & kids wear, sportswear, stationery, and large-format signage in Nairobi.',
     'product-details': 'Explore fabric specs, sizing, branding options, and bulk quotation pricing from Push Vantage Ltd in Thome, Northern Bypass, Nairobi.',
     studio: 'Preview your company logo on reflective overalls, hoodies, polo shirts, and uniforms with the Push Vantage Ltd interactive Nairobi Design Studio.',
     about: 'Learn about Push Vantage Ltd at Push Group Building, Thome, Northern Bypass, Nairobi — trusted specialists in industrial workwear, PPE, and corporate branding.',
