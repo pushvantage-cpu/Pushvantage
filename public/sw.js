@@ -1,11 +1,11 @@
 // Push Vantage High-Speed Edge Image & Font Cache Service Worker
-const CACHE_NAME = 'pv-cache-v4';
+const CACHE_NAME = 'pv-cache-v5';
 const STATIC_ASSETS = [
   '/images/hero_workwear_production_1792390994823.webp',
   '/images/product_reflective_overalls_1792390996791.webp',
   '/images/shop_hoodies_sweatshirts_1792391772659.webp',
   '/images/shop_branded_mugs_drinkware_1792391771954.webp',
-  '/assets/aistudio/08527e78-a2b5-423d-afc0-5f4b3cb2ae2c-Photoroom_e38fd887.png',
+  '/assets/aistudio/08527e78-a2b5-423d-afc0-5f4b3cb2ae2c-Photoroom_e38fd887.webp',
 ];
 
 self.addEventListener('install', (event) => {

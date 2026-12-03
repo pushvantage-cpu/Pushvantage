@@ -6,11 +6,11 @@ import {
   CatalogueCategory,
   TargetCustomerSegment,
 } from '../types';
-import catHospitalityImg from '../assets/images/cat_hospitality_uniforms_1796284168623.jpg';
-import catSchoolKidsImg from '../assets/images/cat_school_kids_wear_1796284168047.jpg';
-import catSportswearImg from '../assets/images/cat_sportswear_teamwear_1796284169194.jpg';
-import catStationeryImg from '../assets/images/cat_corporate_stationery_1796284169812.jpg';
-import catSignageImg from '../assets/images/cat_large_format_signage_1796284170831.jpg';
+import catHospitalityImg from '../assets/images/cat_hospitality_uniforms_1796284168623.webp';
+import catSchoolKidsImg from '../assets/images/cat_school_kids_wear_1796284168047.webp';
+import catSportswearImg from '../assets/images/cat_sportswear_teamwear_1796284169194.webp';
+import catStationeryImg from '../assets/images/cat_corporate_stationery_1796284169812.webp';
+import catSignageImg from '../assets/images/cat_large_format_signage_1796284170831.webp';
 
 export const COMPANY_INFO = {
   name: 'Push Vantage Ltd',

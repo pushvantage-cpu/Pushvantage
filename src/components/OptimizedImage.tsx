@@ -31,9 +31,11 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
     }
   }, [src]);
 
-  // Only rewrite to .webp for verified /images/ assets that ship with .webp siblings
+  // Serve lightweight .webp sibling for verified /images/ and /assets/aistudio/ assets
   const webpSrc =
-    src && src.startsWith('/images/') && /\.(jpg|jpeg|png)$/i.test(src)
+    src &&
+    (src.startsWith('/images/') || src.startsWith('/assets/aistudio/')) &&
+    /\.(jpg|jpeg|png)$/i.test(src)
       ? src.replace(/\.(jpg|jpeg|png)$/i, '.webp')
       : null;
 

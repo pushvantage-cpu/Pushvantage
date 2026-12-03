@@ -93,7 +93,7 @@ export const GalleryPage: React.FC = () => {
                   <OptimizedImage
                     src={project.image}
                     alt={project.title}
-                    priority={index < 12}
+                    priority={index < 6}
                     className={`w-full h-full ${
                       isContain ? 'object-contain object-center' : 'object-cover object-center'
                     } group-hover:scale-105 transition-transform duration-300`}
